@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- RETO UD3 A1: declarar INTERNET para HTTPS y las imágenes. -->
+    <!-- RETO UD3 A1: INTERNET para el GET HTTPS del catálogo y las imágenes. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="MarvelHeroes UD3"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
