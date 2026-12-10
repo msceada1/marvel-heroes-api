@@ -18,7 +18,6 @@ class MarvelHeroesApp extends StatefulWidget {
 class _MarvelHeroesAppState extends State<MarvelHeroesApp> {
   late final HeroRepository repository = HeroRepository(FavoritesDatabase(), HeroApiService());
   late final HeroesController controller = HeroesController(repository)
-    // RETO UD3 A1: el catálogo llega del GET HTTPS al arrancar.
     ..loadCatalog()
     ..loadFavorites();
 

@@ -14,7 +14,6 @@ class HeroApiService {
   final String projectUrl;
   final String publishableKey;
 
-  /// Columnas de `hero_extras` que necesita [HeroItem.fromJson].
   static const _fields = 'hero_id,nombre,imagen_url,team,extra_info,estadisticas';
 
   // RETO UD3 A1: GET HTTPS, cabeceras, estado, lista JSON y HeroItem.fromJson.
@@ -42,8 +41,6 @@ class HeroApiService {
           'HTTP ${response.statusCode} al leer el catálogo', uri);
     }
 
-    // bodyBytes + utf8: response.body usaría latin1 si falta el charset
-    // y estropearía tildes y eñes («Capitán América», «Viuda Negra»...).
     final decoded = jsonDecode(utf8.decode(response.bodyBytes));
     if (decoded is! List) {
       throw const FormatException('Se esperaba una lista JSON de héroes');
